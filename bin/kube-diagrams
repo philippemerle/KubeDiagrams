@@ -615,6 +615,11 @@ class EdgesContext(list):
             Add an edge to a resource identifier.
         """
         if rid in resources:
+            resource_type = get_type(resources[rid])
+            if not (get_node_config_of_resource_type(resource_type) or {}) \
+                        .get("show", True):
+                self.info(path, f"'{rid}' hidden")
+                return
             self.add_edge(path, [rid, edge_kind], data)
         else:
             if rid in config["cluster-resources"]:
