@@ -3,6 +3,9 @@
 # kubectl diagrams: A kubectl plugin to generate a diagram of Kubernetes resources
 # using kube-diagrams from the output of 'kubectl get <resources> -o yaml'
 
+# Fail the pipeline when any of its commands fails, not just the last one.
+set -o pipefail
+
 # Version
 VERSION="0.1.0"
 
