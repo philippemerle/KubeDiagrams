@@ -3,6 +3,9 @@
 # helm-diagrams: A script to generate a diagram of an Helm chart
 # using kube-diagrams from the output of 'helm template <name> <chart>'
 
+# Fail the pipeline when any of its commands fails, not just the last one.
+set -o pipefail
+
 # Check if kube-diagrams is installed
 if ! command -v kube-diagrams &>/dev/null; then
   echo "Error: kube-diagrams is not installed. Please install it first."
