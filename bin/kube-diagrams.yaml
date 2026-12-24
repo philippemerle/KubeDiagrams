@@ -211,7 +211,7 @@ nodes:
           data=driver
         )
   CSIStorageCapacity/storage.k8s.io/v1:
-    scope: Namescaped
+    scope: Namespaced
     custom_icon: $KD/icons/csisc.png
     edges: |
       edges.add_edge_to(
@@ -619,7 +619,7 @@ nodes:
     diagram_node_classname: diagrams.k8s.rbac.SA
     # no edges
   StatefulSet/apps/v1:
-    scoped: Namespaced
+    scope: Namespaced
     diagram_node_classname: diagrams.k8s.compute.STS
     nodes: |
       namespace = resource["metadata"].get("namespace")
@@ -684,7 +684,7 @@ nodes:
       edges.add_webhooks()
   ValidatingWebhookConfiguration/admissionregistration.k8s.io/v1beta1: ValidatingWebhookConfiguration/admissionregistration.k8s.io/v1
   VerticalPodAutoscaler/autoscaling.k8s.io/v1:
-    scoped: Namespaced
+    scope: Namespaced
     custom_icon: $KD/icons/vpa.png
     edges: |
       edges.add_resource("spec.targetRef")
