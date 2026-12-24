@@ -1342,12 +1342,14 @@ args = parser.parse_args()
 
 # Process arguments.
 if args.output is None:
-    args.output = args.filename[0][:args.filename[0].rfind('.')]
+    if args.filename[0] == '-':
+        args.output = "diagrams_image"
+    else:
+        args.output = os.path.splitext(args.filename[0])[0]
 else:
-    dot_idx = args.output.rfind('.')
-    if dot_idx != -1:
-        args.format = args.output[dot_idx+1:]
-        args.output = args.output[:dot_idx]
+    args.output, extension = os.path.splitext(args.output)
+    if extension:
+        args.format = extension[1:]
 
 if args.format not in SUPPORTED_OUTPUT_FORMATS:
     SOF = "' or '".join(SUPPORTED_OUTPUT_FORMATS)
